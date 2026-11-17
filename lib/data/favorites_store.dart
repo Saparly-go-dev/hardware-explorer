@@ -8,8 +8,12 @@ abstract class FavoritesStore {
 }
 
 /// Избранное на устройстве (SharedPreferences).
+/// У каждого пользователя свой ключ, чтобы на общем устройстве
+/// избранное разных аккаунтов не смешивалось.
 class LocalFavoritesStore implements FavoritesStore {
-  static const _key = 'favorites';
+  LocalFavoritesStore([String? uid]) : _key = uid == null ? 'favorites' : 'favorites_$uid';
+
+  final String _key;
 
   @override
   Future<Set<String>> load() async {
@@ -27,11 +31,11 @@ class LocalFavoritesStore implements FavoritesStore {
 /// Избранное в Firestore: документ `users/{uid}` с полем `favorites`.
 /// Локальная копия сохраняется всегда — приложение работает и офлайн.
 class FirestoreFavoritesStore implements FavoritesStore {
-  FirestoreFavoritesStore(this._db, this._uid);
+  FirestoreFavoritesStore(this._db, this._uid) : _local = LocalFavoritesStore(_uid);
 
   final FirebaseFirestore _db;
   final String _uid;
-  final _local = LocalFavoritesStore();
+  final LocalFavoritesStore _local;
 
   DocumentReference<Map<String, dynamic>> get _doc =>
       _db.collection('users').doc(_uid);
@@ -61,7 +65,7 @@ class FirestoreFavoritesStore implements FavoritesStore {
         'updatedAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
     } catch (_) {
-      // Нет сети — синхронизируется Firestore автоматически позже.
+      // Нет сети — Firestore синхронизирует изменения позже.
     }
   }
 }

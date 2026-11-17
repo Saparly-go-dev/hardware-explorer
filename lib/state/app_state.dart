@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 import '../data/favorites_store.dart';
@@ -55,22 +56,51 @@ class CatalogState extends ChangeNotifier {
   }
 }
 
-/// Избранное пользователя.
+/// Избранное текущего пользователя.
+///
+/// При смене пользователя ([bindUser]) переключается хранилище:
+/// вошедший в Firebase — облако + копия на устройстве, иначе — только устройство.
 class FavoritesState extends ChangeNotifier {
-  FavoritesState(this._store);
+  FavoritesState(this._db);
 
-  final FavoritesStore _store;
+  final FirebaseFirestore? _db;
+  FavoritesStore _store = LocalFavoritesStore();
+  String? _boundUid;
+  bool _bound = false;
   Set<String> _ids = {};
+
+  /// Увеличивается при каждом изменении: устаревшая загрузка,
+  /// завершившаяся позже, не затрёт свежие данные.
+  int _version = 0;
 
   Set<String> get ids => _ids;
   bool contains(String id) => _ids.contains(id);
 
+  void bindUser(String? uid) {
+    if (_bound && uid == _boundUid) return;
+    _bound = true;
+    _boundUid = uid;
+    _store = (uid != null && _db != null)
+        ? FirestoreFavoritesStore(_db, uid)
+        : LocalFavoritesStore(uid);
+    _version++;
+    _ids = {};
+    notifyListeners();
+    load();
+  }
+
   Future<void> load() async {
-    _ids = await _store.load();
+    final store = _store;
+    final version = _version;
+    final ids = await store.load();
+    // Пользователь сменился или избранное изменили во время загрузки.
+    if (!identical(store, _store) || version != _version) return;
+    _ids = ids;
     notifyListeners();
   }
 
   Future<void> toggle(String id) async {
+    _version++;
     _ids = {..._ids};
     if (!_ids.remove(id)) _ids.add(id);
     notifyListeners();

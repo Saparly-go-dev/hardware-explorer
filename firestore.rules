@@ -1,21 +1,76 @@
 rules_version = '2';
 
+// Авторизация 3D Hardware Explorer.
+//
+// Роли:
+//   гость          — анонимный вход (request.auth.token.firebase.sign_in_provider == 'anonymous')
+//   пользователь   — вошёл по email/паролю или через Google
+//   администратор  — существует документ admins/{uid} (создаётся только в консоли)
+//
+// Правила — главная линия защиты: интерфейс приложения лишь скрывает
+// недоступные кнопки, а реальные ограничения проверяются здесь, на сервере.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Каталог комплектующих: читать могут все.
-    // Запись разрешена авторизованным пользователям, чтобы приложение
-    // могло заполнить пустую коллекцию при первом запуске.
-    // TODO для продакшена: оставить запись только администратору, например:
-    //   allow write: if request.auth.token.admin == true;
-    match /components/{componentId} {
-      allow read: if true;
-      allow write: if request.auth != null;
+    // ── Вспомогательные функции ──────────────────────────────────────
+    function signedIn() {
+      return request.auth != null;
     }
 
-    // Избранное: каждый пользователь видит и меняет только свой документ.
+    function isGuest() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    function isRegistered() {
+      return signedIn() && !isGuest();
+    }
+
+    function isAdmin() {
+      return isRegistered()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // ── Каталог: читают все, меняет только администратор ────────────
+    match /components/{componentId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validComponent(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    function validComponent(c) {
+      return c.keys().hasAll(['name', 'brand', 'category', 'price', 'year', 'model', 'description', 'specs'])
+        && c.name is string && c.name.size() > 0 && c.name.size() <= 100
+        && c.brand is string && c.brand.size() > 0
+        && c.category in ['cpu', 'gpu', 'ram', 'storage', 'motherboard', 'psu', 'cooling']
+        && c.price is number && c.price >= 0
+        && c.year is int && c.year >= 1970
+        && c.model is string
+        && c.specs is list;
+    }
+
+    // ── Данные пользователя (избранное): только владелец ────────────
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['favorites', 'updatedAt'])
+        && request.resource.data.favorites is list
+        && request.resource.data.favorites.size() <= 500;
+    }
+
+    // ── Администраторы: свою запись может прочитать сам пользователь,
+    //    изменить — никто (только через консоль Firebase) ──────────
+    match /admins/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false;
+    }
+
+    // Всё остальное запрещено.
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

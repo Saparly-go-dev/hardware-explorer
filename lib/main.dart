@@ -4,9 +4,11 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'data/favorites_store.dart';
+import 'auth/auth_service.dart';
+import 'auth/auth_state.dart';
 import 'data/hardware_repository.dart';
 import 'firebase_options.dart';
+import 'screens/auth/welcome_screen.dart';
 import 'screens/home_screen.dart';
 import 'state/app_state.dart';
 
@@ -16,39 +18,32 @@ Future<void> main() async {
   runApp(HardwareExplorerApp(backend: backend));
 }
 
-/// Выбор источников данных: Firebase, если он настроен, иначе — локальные.
+/// Подключение к Firebase. Если он не настроен или недоступен —
+/// приложение работает офлайн на локальном каталоге.
 class Backend {
-  Backend._(this.repository, this.favorites, {this.userId});
+  const Backend._({this.db, this.auth});
 
-  final HardwareRepository repository;
-  final FavoritesStore favorites;
-  final String? userId;
+  final FirebaseFirestore? db;
+  final FirebaseAuth? auth;
 
-  bool get isCloud => userId != null;
+  bool get isCloud => db != null;
+
+  HardwareRepository get repository => db != null
+      ? FirestoreHardwareRepository(db!)
+      : const LocalHardwareRepository();
+
+  AuthService? get authService =>
+      auth != null && db != null ? AuthService(auth!, db!) : null;
 
   static Future<Backend> init() async {
     try {
       await Firebase.initializeApp(
           options: DefaultFirebaseOptions.currentPlatform);
+      return Backend._(
+          db: FirebaseFirestore.instance, auth: FirebaseAuth.instance);
     } catch (e) {
       debugPrint('Firebase недоступен, офлайн-режим: $e');
-      return Backend._(const LocalHardwareRepository(), LocalFavoritesStore());
-    }
-
-    final db = FirebaseFirestore.instance;
-    try {
-      final auth = FirebaseAuth.instance;
-      final user = auth.currentUser ?? (await auth.signInAnonymously()).user!;
-      return Backend._(
-        FirestoreHardwareRepository(db),
-        FirestoreFavoritesStore(db, user.uid),
-        userId: user.uid,
-      );
-    } catch (e) {
-      // Например, анонимный вход не включён в консоли Firebase:
-      // каталог читаем из Firestore, избранное храним на устройстве.
-      debugPrint('Вход не выполнен, избранное будет локальным: $e');
-      return Backend._(FirestoreHardwareRepository(db), LocalFavoritesStore());
+      return const Backend._();
     }
   }
 }
@@ -63,10 +58,15 @@ class HardwareExplorerApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         Provider.value(value: backend),
+        ChangeNotifierProvider(create: (_) => AuthState(backend.authService)),
         ChangeNotifierProvider(
             create: (_) => CatalogState(backend.repository)..load()),
-        ChangeNotifierProvider(
-            create: (_) => FavoritesState(backend.favorites)..load()),
+        // Избранное переключается вместе с пользователем.
+        ChangeNotifierProxyProvider<AuthState, FavoritesState>(
+          create: (_) => FavoritesState(backend.db),
+          update: (_, auth, favorites) =>
+              favorites!..bindUser(auth.hasSession ? auth.uid : null),
+        ),
         ChangeNotifierProvider(create: (_) => CompareState()),
       ],
       child: MaterialApp(
@@ -74,7 +74,7 @@ class HardwareExplorerApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: _theme(Brightness.light),
         darkTheme: _theme(Brightness.dark),
-        home: const HomeScreen(),
+        home: const AuthGate(),
       ),
     );
   }
@@ -88,4 +88,19 @@ class HardwareExplorerApp extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
         ),
       );
+}
+
+/// Пропускает в приложение только при наличии сессии
+/// (гость, пользователь, администратор или офлайн-режим).
+class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final auth = context.watch<AuthState>();
+    if (!auth.initialized) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return auth.hasSession ? const HomeScreen() : const WelcomeScreen();
+  }
 }

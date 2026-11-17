@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../auth/auth_state.dart';
 import '../state/app_state.dart';
 import 'catalog_screen.dart';
 import 'compare_screen.dart';
 import 'detail_screen.dart';
 import 'favorites_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,7 +19,12 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _index = 0;
 
-  static const _pages = [CatalogScreen(), FavoritesScreen(), CompareScreen()];
+  static const _pages = [
+    CatalogScreen(),
+    FavoritesScreen(),
+    CompareScreen(),
+    ProfileScreen(),
+  ];
 
   /// Отладка/демонстрация: `--dart-define=OPEN_ITEM=<id>` сразу открывает карточку.
   static const _openItem = String.fromEnvironment('OPEN_ITEM');
@@ -35,6 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final favCount = context.select<FavoritesState, int>((f) => f.ids.length);
     final cmpCount = context.select<CompareState, int>((c) => c.items.length);
+    final isGuest = context.select<AuthState, bool>((a) => a.isGuest);
 
     return Scaffold(
       body: IndexedStack(index: _index, children: _pages),
@@ -63,6 +71,11 @@ class _HomeScreenState extends State<HomeScreen> {
               child: const Icon(Icons.compare_arrows),
             ),
             label: 'Сравнение',
+          ),
+          NavigationDestination(
+            icon: Icon(isGuest ? Icons.person_outline : Icons.account_circle_outlined),
+            selectedIcon: const Icon(Icons.account_circle),
+            label: 'Профиль',
           ),
         ],
       ),
