@@ -2,6 +2,22 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- Вход через Google (google_sign_in) -->
+	<key>GIDClientID</key>
+	<string>789563231549-s6ovovmb414br3sio6is4vrjrgdegcuv.apps.googleusercontent.com</string>
+	<key>GIDServerClientID</key>
+	<string>789563231549-ra9lfssc0kk05537j73kjih32o9np3g5.apps.googleusercontent.com</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.789563231549-s6ovovmb414br3sio6is4vrjrgdegcuv</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Камера нужна для AR-режима: размещения 3D-модели комплектующего в комнате.</string>
 	<key>io.flutter.embedded_views_preview</key>

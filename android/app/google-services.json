@@ -12,7 +12,20 @@
           "package_name": "kz.diplom.hardware_explorer"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "789563231549-f4ggv64j82jhn8oipp3s037peiohaiuh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "kz.diplom.hardware_explorer",
+            "certificate_hash": "fbb56a9d96f847e78d3706ba6bfd82f02fa2fd85"
+          }
+        },
+        {
+          "client_id": "789563231549-ra9lfssc0kk05537j73kjih32o9np3g5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB0MC0ZMn0yza8XXKeFB7tLcMhefF4KnF4"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "789563231549-ra9lfssc0kk05537j73kjih32o9np3g5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "789563231549-s6ovovmb414br3sio6is4vrjrgdegcuv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "kz.diplom.hardwareExplorer"
+              }
+            }
+          ]
         }
       }
     }

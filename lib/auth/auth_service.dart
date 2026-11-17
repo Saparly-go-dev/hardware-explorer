@@ -20,9 +20,10 @@ enum UserRole {
 }
 
 /// Web Client ID (OAuth client type 3) из google-services.json.
-/// Нужен Android для входа через Google; появляется после включения
-/// провайдера Google в консоли Firebase.
-const googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+/// Нужен Android для входа через Google. Это публичный идентификатор,
+/// а не секрет. Обновляется после `flutterfire configure`.
+const googleServerClientId =
+    '789563231549-ra9lfssc0kk05537j73kjih32o9np3g5.apps.googleusercontent.com';
 
 /// Обёртка над Firebase Authentication: все способы входа в одном месте.
 class AuthService {
@@ -78,9 +79,7 @@ class AuthService {
   Future<void> signInWithGoogle() => _guard(() async {
         final google = GoogleSignIn.instance;
         if (!_googleInitialized) {
-          await google.initialize(
-              serverClientId:
-                  googleServerClientId.isEmpty ? null : googleServerClientId);
+          await google.initialize(serverClientId: googleServerClientId);
           _googleInitialized = true;
         }
         final account = await google.authenticate();

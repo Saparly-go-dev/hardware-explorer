@@ -56,13 +56,14 @@ class DefaultFirebaseOptions {
     projectId: 'hw-explorer-x2ibg',
     storageBucket: 'hw-explorer-x2ibg.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAitDGmd25wHHRDNhh7UrigbufVnBUuTK4',
     appId: '1:789563231549:ios:f7e400b6d6655d631dc954',
     messagingSenderId: '789563231549',
     projectId: 'hw-explorer-x2ibg',
     storageBucket: 'hw-explorer-x2ibg.firebasestorage.app',
+    androidClientId: '789563231549-f4ggv64j82jhn8oipp3s037peiohaiuh.apps.googleusercontent.com',
+    iosClientId: '789563231549-s6ovovmb414br3sio6is4vrjrgdegcuv.apps.googleusercontent.com',
     iosBundleId: 'kz.diplom.hardwareExplorer',
   );
 }
