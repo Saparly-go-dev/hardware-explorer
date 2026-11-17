@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyAitDGmd25wHHRDNhh7UrigbufVnBUuTK4</string>
+	<key>GCM_SENDER_ID</key>
+	<string>789563231549</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>kz.diplom.hardwareExplorer</string>
+	<key>PROJECT_ID</key>
+	<string>hw-explorer-x2ibg</string>
+	<key>STORAGE_BUCKET</key>
+	<string>hw-explorer-x2ibg.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:789563231549:ios:f7e400b6d6655d631dc954</string>
+</dict>
+</plist>

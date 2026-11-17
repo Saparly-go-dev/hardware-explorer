@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "789563231549",
+    "project_id": "hw-explorer-x2ibg",
+    "storage_bucket": "hw-explorer-x2ibg.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:789563231549:android:04893f6932a95d241dc954",
+        "android_client_info": {
+          "package_name": "kz.diplom.hardware_explorer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0MC0ZMn0yza8XXKeFB7tLcMhefF4KnF4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
