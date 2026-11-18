@@ -45,7 +45,7 @@ service cloud.firestore {
       return c.keys().hasAll(['name', 'brand', 'category', 'price', 'year', 'model', 'description', 'specs'])
         && c.name is string && c.name.size() > 0 && c.name.size() <= 100
         && c.brand is string && c.brand.size() > 0
-        && c.category in ['cpu', 'gpu', 'ram', 'storage', 'motherboard', 'psu', 'cooling']
+        && c.category in ['cpu', 'gpu', 'ram', 'storage', 'motherboard', 'psu', 'cooling', 'case']
         && c.price is number && c.price >= 0
         && c.year is int && c.year >= 1970
         && c.model is string

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hardware_explorer/data/hardware_repository.dart';
@@ -39,7 +40,59 @@ void main() {
     });
   });
 
+  group('3D-модели', () {
+    test('у каждого товара своя модель', () {
+      expect(catalog.map((i) => i.model).toSet().length, catalog.length);
+    });
+
+    test('модели — корректные GLB (glTF 2.0)', () {
+      for (final item in catalog) {
+        final bytes = File(item.model).readAsBytesSync();
+        final header = ByteData.sublistView(bytes, 0, 12);
+        expect(header.getUint32(0, Endian.little), 0x46546C67, reason: item.model); // "glTF"
+        expect(header.getUint32(4, Endian.little), 2);
+        expect(header.getUint32(8, Endian.little), bytes.length);
+      }
+    });
+  });
+
+  group('Объединение облачного и встроенного каталогов', () {
+    test('облачные данные важнее, модель и новые позиции — из приложения', () {
+      final cpu = byId('cpu-ryzen7-7800x3d');
+      final cloudCpu = HardwareItem.fromJson(
+          {...cpu.toJson(), 'price': 399, 'model': 'assets/models/cpu.glb'});
+      final merged = FirestoreHardwareRepository.merge(
+          cloud: [cloudCpu], bundled: catalog);
+
+      final m = merged.firstWhere((i) => i.id == cpu.id);
+      expect(m.price, 399); // цена из облака
+      expect(m.model, cpu.model); // модель из текущей версии приложения
+      expect(merged.length, catalog.length); // новые позиции добавлены
+    });
+
+    test('внешняя ссылка на модель из облака сохраняется', () {
+      final cpu = byId('cpu-ryzen7-7800x3d');
+      const url = 'https://example.com/cpu.glb';
+      final merged = FirestoreHardwareRepository.merge(
+          cloud: [HardwareItem.fromJson({...cpu.toJson(), 'model': url})],
+          bundled: catalog);
+      expect(merged.firstWhere((i) => i.id == cpu.id).model, url);
+    });
+  });
+
   group('Совместимость', () {
+    test('корпус ↔ материнская плата по форм-фактору', () {
+      final board = byId('mb-asus-rog-strix-b650-a');
+      final pcCase = byId('case-nzxt-h5-flow');
+      expect(pcCase.category, HardwareCategory.pcCase);
+      expect(pcCase.toJson()['category'], 'case');
+      expect(findCompatible(board, catalog).map((c) => c.item.id), contains(pcCase.id));
+      expect(findCompatible(pcCase, catalog).map((c) => c.item.id), contains(board.id));
+      // блок питания тоже ATX, но к корпусу по этому правилу не относится
+      expect(findCompatible(pcCase, catalog).map((c) => c.item.category),
+          everyElement(HardwareCategory.motherboard));
+    });
+
     test('Ryzen 7800X3D совместим с платой AM5, DDR5 и кулерами', () {
       final names = findCompatible(byId('cpu-ryzen7-7800x3d'), catalog)
           .map((c) => c.item.id)
@@ -68,9 +121,11 @@ void main() {
     test('ищет по названию и по характеристикам', () {
       final state = CatalogState(_FakeRepo(catalog));
       return state.load().then((_) {
-        expect(state.search(query: 'ryzen').length, 1);
+        expect(state.search(query: 'ryzen').length, 2);
+        expect(state.search(query: '7800X3D').length, 1);
         expect(state.search(query: 'AM5').length, greaterThanOrEqualTo(3));
-        expect(state.search(category: HardwareCategory.gpu).length, 2);
+        expect(state.search(category: HardwareCategory.gpu).length, 3);
+        expect(state.search(category: HardwareCategory.pcCase).length, 2);
       });
     });
   });

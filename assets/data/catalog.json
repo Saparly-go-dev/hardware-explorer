@@ -6,17 +6,41 @@
     "category": "cpu",
     "price": 449,
     "year": 2023,
-    "model": "assets/models/cpu.glb",
+    "model": "assets/models/cpu-ryzen7-7800x3d.glb",
     "description": "Игровой процессор на архитектуре Zen 4 с технологией 3D V-Cache: дополнительный слой кэш-памяти установлен прямо на кристалл, что заметно ускоряет игры.",
     "specs": [
-      {"label": "Сокет", "value": "AM5"},
-      {"label": "Ядра / потоки", "value": "8 / 16"},
-      {"label": "Базовая частота", "value": "4.2 ГГц"},
-      {"label": "Макс. частота", "value": "5.0 ГГц"},
-      {"label": "Кэш L3", "value": "96 МБ"},
-      {"label": "TDP", "value": "120 Вт"},
-      {"label": "Тип памяти", "value": "DDR5"},
-      {"label": "Техпроцесс", "value": "5 нм"}
+      {
+        "label": "Сокет",
+        "value": "AM5"
+      },
+      {
+        "label": "Ядра / потоки",
+        "value": "8 / 16"
+      },
+      {
+        "label": "Базовая частота",
+        "value": "4.2 ГГц"
+      },
+      {
+        "label": "Макс. частота",
+        "value": "5.0 ГГц"
+      },
+      {
+        "label": "Кэш L3",
+        "value": "96 МБ"
+      },
+      {
+        "label": "TDP",
+        "value": "120 Вт"
+      },
+      {
+        "label": "Тип памяти",
+        "value": "DDR5"
+      },
+      {
+        "label": "Техпроцесс",
+        "value": "5 нм"
+      }
     ]
   },
   {
@@ -26,17 +50,41 @@
     "category": "cpu",
     "price": 319,
     "year": 2023,
-    "model": "assets/models/cpu.glb",
+    "model": "assets/models/cpu-core-i5-14600k.glb",
     "description": "Процессор 14-го поколения с гибридной архитектурой: производительные P-ядра для тяжёлых задач и энергоэффективные E-ядра для фоновых.",
     "specs": [
-      {"label": "Сокет", "value": "LGA1700"},
-      {"label": "Ядра / потоки", "value": "14 (6P + 8E) / 20"},
-      {"label": "Базовая частота", "value": "3.5 ГГц"},
-      {"label": "Макс. частота", "value": "5.3 ГГц"},
-      {"label": "Кэш L3", "value": "24 МБ"},
-      {"label": "TDP", "value": "125 Вт"},
-      {"label": "Тип памяти", "value": "DDR4 / DDR5"},
-      {"label": "Техпроцесс", "value": "Intel 7"}
+      {
+        "label": "Сокет",
+        "value": "LGA1700"
+      },
+      {
+        "label": "Ядра / потоки",
+        "value": "14 (6P + 8E) / 20"
+      },
+      {
+        "label": "Базовая частота",
+        "value": "3.5 ГГц"
+      },
+      {
+        "label": "Макс. частота",
+        "value": "5.3 ГГц"
+      },
+      {
+        "label": "Кэш L3",
+        "value": "24 МБ"
+      },
+      {
+        "label": "TDP",
+        "value": "125 Вт"
+      },
+      {
+        "label": "Тип памяти",
+        "value": "DDR4 / DDR5"
+      },
+      {
+        "label": "Техпроцесс",
+        "value": "Intel 7"
+      }
     ]
   },
   {
@@ -46,15 +94,33 @@
     "category": "gpu",
     "price": 599,
     "year": 2024,
-    "model": "assets/models/gpu.glb",
+    "model": "assets/models/gpu-rtx-4070-super.glb",
     "description": "Видеокарта на архитектуре Ada Lovelace с аппаратной трассировкой лучей и технологией DLSS 3 для генерации кадров.",
     "specs": [
-      {"label": "Видеопамять", "value": "12 ГБ GDDR6X"},
-      {"label": "Шина памяти", "value": "192 бит"},
-      {"label": "Вычислительные блоки", "value": "7168 CUDA"},
-      {"label": "Boost-частота", "value": "2475 МГц"},
-      {"label": "Энергопотребление", "value": "220 Вт"},
-      {"label": "Интерфейс", "value": "PCIe 4.0 x16"}
+      {
+        "label": "Видеопамять",
+        "value": "12 ГБ GDDR6X"
+      },
+      {
+        "label": "Шина памяти",
+        "value": "192 бит"
+      },
+      {
+        "label": "Вычислительные блоки",
+        "value": "7168 CUDA"
+      },
+      {
+        "label": "Boost-частота",
+        "value": "2475 МГц"
+      },
+      {
+        "label": "Энергопотребление",
+        "value": "220 Вт"
+      },
+      {
+        "label": "Интерфейс",
+        "value": "PCIe 4.0 x16"
+      }
     ]
   },
   {
@@ -64,15 +130,33 @@
     "category": "gpu",
     "price": 499,
     "year": 2023,
-    "model": "assets/models/gpu.glb",
+    "model": "assets/models/gpu-rx-7800-xt.glb",
     "description": "Видеокарта на архитектуре RDNA 3 с чиплетной компоновкой и большим объёмом видеопамяти для игр в разрешении 1440p.",
     "specs": [
-      {"label": "Видеопамять", "value": "16 ГБ GDDR6"},
-      {"label": "Шина памяти", "value": "256 бит"},
-      {"label": "Вычислительные блоки", "value": "3840 потоковых процессоров"},
-      {"label": "Boost-частота", "value": "2430 МГц"},
-      {"label": "Энергопотребление", "value": "263 Вт"},
-      {"label": "Интерфейс", "value": "PCIe 4.0 x16"}
+      {
+        "label": "Видеопамять",
+        "value": "16 ГБ GDDR6"
+      },
+      {
+        "label": "Шина памяти",
+        "value": "256 бит"
+      },
+      {
+        "label": "Вычислительные блоки",
+        "value": "3840 потоковых процессоров"
+      },
+      {
+        "label": "Boost-частота",
+        "value": "2430 МГц"
+      },
+      {
+        "label": "Энергопотребление",
+        "value": "263 Вт"
+      },
+      {
+        "label": "Интерфейс",
+        "value": "PCIe 4.0 x16"
+      }
     ]
   },
   {
@@ -82,15 +166,33 @@
     "category": "ram",
     "price": 110,
     "year": 2023,
-    "model": "assets/models/ram.glb",
+    "model": "assets/models/ram-kingston-fury-beast-ddr5.glb",
     "description": "Комплект оперативной памяти DDR5 из двух модулей с поддержкой профилей разгона Intel XMP 3.0 и AMD EXPO.",
     "specs": [
-      {"label": "Тип памяти", "value": "DDR5"},
-      {"label": "Объём", "value": "32 ГБ (2 × 16 ГБ)"},
-      {"label": "Частота", "value": "6000 МТ/с"},
-      {"label": "Тайминги", "value": "CL36"},
-      {"label": "Напряжение", "value": "1.35 В"},
-      {"label": "Форм-фактор", "value": "DIMM"}
+      {
+        "label": "Тип памяти",
+        "value": "DDR5"
+      },
+      {
+        "label": "Объём",
+        "value": "32 ГБ (2 × 16 ГБ)"
+      },
+      {
+        "label": "Частота",
+        "value": "6000 МТ/с"
+      },
+      {
+        "label": "Тайминги",
+        "value": "CL36"
+      },
+      {
+        "label": "Напряжение",
+        "value": "1.35 В"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "DIMM"
+      }
     ]
   },
   {
@@ -100,15 +202,33 @@
     "category": "ram",
     "price": 120,
     "year": 2023,
-    "model": "assets/models/ram.glb",
+    "model": "assets/models/ram-corsair-vengeance-rgb-ddr5.glb",
     "description": "Память DDR5 с низкими таймингами и настраиваемой RGB-подсветкой; оптимальный вариант для платформы AM5.",
     "specs": [
-      {"label": "Тип памяти", "value": "DDR5"},
-      {"label": "Объём", "value": "32 ГБ (2 × 16 ГБ)"},
-      {"label": "Частота", "value": "6000 МТ/с"},
-      {"label": "Тайминги", "value": "CL30"},
-      {"label": "Напряжение", "value": "1.4 В"},
-      {"label": "Форм-фактор", "value": "DIMM"}
+      {
+        "label": "Тип памяти",
+        "value": "DDR5"
+      },
+      {
+        "label": "Объём",
+        "value": "32 ГБ (2 × 16 ГБ)"
+      },
+      {
+        "label": "Частота",
+        "value": "6000 МТ/с"
+      },
+      {
+        "label": "Тайминги",
+        "value": "CL30"
+      },
+      {
+        "label": "Напряжение",
+        "value": "1.4 В"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "DIMM"
+      }
     ]
   },
   {
@@ -118,15 +238,33 @@
     "category": "storage",
     "price": 120,
     "year": 2022,
-    "model": "assets/models/ssd.glb",
+    "model": "assets/models/ssd-samsung-990-pro.glb",
     "description": "Высокоскоростной NVMe-накопитель формата M.2 с интерфейсом PCIe 4.0 и собственным контроллером Samsung.",
     "specs": [
-      {"label": "Объём", "value": "1 ТБ"},
-      {"label": "Интерфейс", "value": "PCIe 4.0 x4 NVMe"},
-      {"label": "Форм-фактор", "value": "M.2 2280"},
-      {"label": "Скорость чтения", "value": "7450 МБ/с"},
-      {"label": "Скорость записи", "value": "6900 МБ/с"},
-      {"label": "Ресурс (TBW)", "value": "600 ТБ"}
+      {
+        "label": "Объём",
+        "value": "1 ТБ"
+      },
+      {
+        "label": "Интерфейс",
+        "value": "PCIe 4.0 x4 NVMe"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "M.2 2280"
+      },
+      {
+        "label": "Скорость чтения",
+        "value": "7450 МБ/с"
+      },
+      {
+        "label": "Скорость записи",
+        "value": "6900 МБ/с"
+      },
+      {
+        "label": "Ресурс (TBW)",
+        "value": "600 ТБ"
+      }
     ]
   },
   {
@@ -136,15 +274,33 @@
     "category": "storage",
     "price": 100,
     "year": 2022,
-    "model": "assets/models/ssd.glb",
+    "model": "assets/models/ssd-wd-black-sn850x.glb",
     "description": "Игровой NVMe-накопитель с технологией Game Mode 2.0 для ускорения загрузки игр.",
     "specs": [
-      {"label": "Объём", "value": "1 ТБ"},
-      {"label": "Интерфейс", "value": "PCIe 4.0 x4 NVMe"},
-      {"label": "Форм-фактор", "value": "M.2 2280"},
-      {"label": "Скорость чтения", "value": "7300 МБ/с"},
-      {"label": "Скорость записи", "value": "6300 МБ/с"},
-      {"label": "Ресурс (TBW)", "value": "600 ТБ"}
+      {
+        "label": "Объём",
+        "value": "1 ТБ"
+      },
+      {
+        "label": "Интерфейс",
+        "value": "PCIe 4.0 x4 NVMe"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "M.2 2280"
+      },
+      {
+        "label": "Скорость чтения",
+        "value": "7300 МБ/с"
+      },
+      {
+        "label": "Скорость записи",
+        "value": "6300 МБ/с"
+      },
+      {
+        "label": "Ресурс (TBW)",
+        "value": "600 ТБ"
+      }
     ]
   },
   {
@@ -154,16 +310,37 @@
     "category": "motherboard",
     "price": 229,
     "year": 2022,
-    "model": "assets/models/motherboard.glb",
+    "model": "assets/models/mb-asus-rog-strix-b650-a.glb",
     "description": "Материнская плата формата ATX для процессоров AMD Ryzen 7000/9000 с усиленной системой питания и Wi-Fi 6E.",
     "specs": [
-      {"label": "Сокет", "value": "AM5"},
-      {"label": "Чипсет", "value": "AMD B650"},
-      {"label": "Форм-фактор", "value": "ATX"},
-      {"label": "Тип памяти", "value": "DDR5"},
-      {"label": "Слоты памяти", "value": "4"},
-      {"label": "Слоты M.2", "value": "3"},
-      {"label": "Сеть", "value": "2.5G LAN, Wi-Fi 6E"}
+      {
+        "label": "Сокет",
+        "value": "AM5"
+      },
+      {
+        "label": "Чипсет",
+        "value": "AMD B650"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "ATX"
+      },
+      {
+        "label": "Тип памяти",
+        "value": "DDR5"
+      },
+      {
+        "label": "Слоты памяти",
+        "value": "4"
+      },
+      {
+        "label": "Слоты M.2",
+        "value": "3"
+      },
+      {
+        "label": "Сеть",
+        "value": "2.5G LAN, Wi-Fi 6E"
+      }
     ]
   },
   {
@@ -173,16 +350,37 @@
     "category": "motherboard",
     "price": 259,
     "year": 2022,
-    "model": "assets/models/motherboard.glb",
+    "model": "assets/models/mb-msi-mag-z790-tomahawk.glb",
     "description": "Материнская плата на флагманском чипсете Intel Z790 с поддержкой разгона процессоров серии K.",
     "specs": [
-      {"label": "Сокет", "value": "LGA1700"},
-      {"label": "Чипсет", "value": "Intel Z790"},
-      {"label": "Форм-фактор", "value": "ATX"},
-      {"label": "Тип памяти", "value": "DDR5"},
-      {"label": "Слоты памяти", "value": "4"},
-      {"label": "Слоты M.2", "value": "4"},
-      {"label": "Сеть", "value": "2.5G LAN, Wi-Fi 6E"}
+      {
+        "label": "Сокет",
+        "value": "LGA1700"
+      },
+      {
+        "label": "Чипсет",
+        "value": "Intel Z790"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "ATX"
+      },
+      {
+        "label": "Тип памяти",
+        "value": "DDR5"
+      },
+      {
+        "label": "Слоты памяти",
+        "value": "4"
+      },
+      {
+        "label": "Слоты M.2",
+        "value": "4"
+      },
+      {
+        "label": "Сеть",
+        "value": "2.5G LAN, Wi-Fi 6E"
+      }
     ]
   },
   {
@@ -192,15 +390,33 @@
     "category": "psu",
     "price": 130,
     "year": 2021,
-    "model": "assets/models/psu.glb",
+    "model": "assets/models/psu-corsair-rm850x.glb",
     "description": "Полностью модульный блок питания с сертификатом 80 PLUS Gold и вентилятором, который останавливается при низкой нагрузке.",
     "specs": [
-      {"label": "Мощность", "value": "850 Вт"},
-      {"label": "Сертификат", "value": "80 PLUS Gold"},
-      {"label": "Модульность", "value": "Полностью модульный"},
-      {"label": "Вентилятор", "value": "135 мм"},
-      {"label": "Форм-фактор", "value": "ATX"},
-      {"label": "Гарантия", "value": "10 лет"}
+      {
+        "label": "Мощность",
+        "value": "850 Вт"
+      },
+      {
+        "label": "Сертификат",
+        "value": "80 PLUS Gold"
+      },
+      {
+        "label": "Модульность",
+        "value": "Полностью модульный"
+      },
+      {
+        "label": "Вентилятор",
+        "value": "135 мм"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "ATX"
+      },
+      {
+        "label": "Гарантия",
+        "value": "10 лет"
+      }
     ]
   },
   {
@@ -210,15 +426,33 @@
     "category": "psu",
     "price": 110,
     "year": 2022,
-    "model": "assets/models/psu.glb",
+    "model": "assets/models/psu-bequiet-pure-power-12m-750.glb",
     "description": "Тихий модульный блок питания стандарта ATX 3.0 с нативным разъёмом 12VHPWR для современных видеокарт.",
     "specs": [
-      {"label": "Мощность", "value": "750 Вт"},
-      {"label": "Сертификат", "value": "80 PLUS Gold"},
-      {"label": "Модульность", "value": "Полностью модульный"},
-      {"label": "Вентилятор", "value": "120 мм"},
-      {"label": "Форм-фактор", "value": "ATX 3.0"},
-      {"label": "Гарантия", "value": "10 лет"}
+      {
+        "label": "Мощность",
+        "value": "750 Вт"
+      },
+      {
+        "label": "Сертификат",
+        "value": "80 PLUS Gold"
+      },
+      {
+        "label": "Модульность",
+        "value": "Полностью модульный"
+      },
+      {
+        "label": "Вентилятор",
+        "value": "120 мм"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "ATX 3.0"
+      },
+      {
+        "label": "Гарантия",
+        "value": "10 лет"
+      }
     ]
   },
   {
@@ -228,14 +462,29 @@
     "category": "cooling",
     "price": 110,
     "year": 2014,
-    "model": "assets/models/cooler.glb",
+    "model": "assets/models/cool-noctua-nh-d15.glb",
     "description": "Легендарный двухбашенный воздушный кулер, по эффективности сопоставимый со многими системами жидкостного охлаждения.",
     "specs": [
-      {"label": "Тип", "value": "Башенный, 2 радиатора"},
-      {"label": "Вентиляторы", "value": "2 × 140 мм"},
-      {"label": "Тепловые трубки", "value": "6"},
-      {"label": "Высота", "value": "165 мм"},
-      {"label": "Сокеты", "value": "AM4, AM5, LGA1700, LGA1851"}
+      {
+        "label": "Тип",
+        "value": "Башенный, 2 радиатора"
+      },
+      {
+        "label": "Вентиляторы",
+        "value": "2 × 140 мм"
+      },
+      {
+        "label": "Тепловые трубки",
+        "value": "6"
+      },
+      {
+        "label": "Высота",
+        "value": "165 мм"
+      },
+      {
+        "label": "Сокеты",
+        "value": "AM4, AM5, LGA1700, LGA1851"
+      }
     ]
   },
   {
@@ -245,14 +494,329 @@
     "category": "cooling",
     "price": 65,
     "year": 2021,
-    "model": "assets/models/cooler.glb",
+    "model": "assets/models/cool-deepcool-ak620.glb",
     "description": "Доступный двухбашенный кулер с высокой эффективностью, рассчитанный на рассеивание до 260 Вт тепла.",
     "specs": [
-      {"label": "Тип", "value": "Башенный, 2 радиатора"},
-      {"label": "Вентиляторы", "value": "2 × 120 мм"},
-      {"label": "Тепловые трубки", "value": "6"},
-      {"label": "Высота", "value": "160 мм"},
-      {"label": "Сокеты", "value": "AM4, AM5, LGA1700"}
+      {
+        "label": "Тип",
+        "value": "Башенный, 2 радиатора"
+      },
+      {
+        "label": "Вентиляторы",
+        "value": "2 × 120 мм"
+      },
+      {
+        "label": "Тепловые трубки",
+        "value": "6"
+      },
+      {
+        "label": "Высота",
+        "value": "160 мм"
+      },
+      {
+        "label": "Сокеты",
+        "value": "AM4, AM5, LGA1700"
+      }
+    ]
+  },
+  {
+    "id": "cpu-ryzen9-9950x",
+    "name": "Ryzen 9 9950X",
+    "brand": "AMD",
+    "category": "cpu",
+    "price": 649,
+    "year": 2024,
+    "model": "assets/models/cpu-ryzen9-9950x.glb",
+    "description": "Флагманский 16-ядерный процессор на архитектуре Zen 5 для рабочих станций и тяжёлых задач: рендеринг, компиляция, видеомонтаж.",
+    "specs": [
+      {
+        "label": "Сокет",
+        "value": "AM5"
+      },
+      {
+        "label": "Ядра / потоки",
+        "value": "16 / 32"
+      },
+      {
+        "label": "Базовая частота",
+        "value": "4.3 ГГц"
+      },
+      {
+        "label": "Макс. частота",
+        "value": "5.7 ГГц"
+      },
+      {
+        "label": "Кэш L3",
+        "value": "64 МБ"
+      },
+      {
+        "label": "TDP",
+        "value": "170 Вт"
+      },
+      {
+        "label": "Тип памяти",
+        "value": "DDR5"
+      },
+      {
+        "label": "Техпроцесс",
+        "value": "4 нм"
+      }
+    ]
+  },
+  {
+    "id": "cpu-core-i9-14900k",
+    "name": "Core i9-14900K",
+    "brand": "Intel",
+    "category": "cpu",
+    "price": 589,
+    "year": 2023,
+    "model": "assets/models/cpu-core-i9-14900k.glb",
+    "description": "Старший процессор 14-го поколения Intel с гибридной архитектурой: 8 производительных и 16 энергоэффективных ядер, частота до 6.0 ГГц.",
+    "specs": [
+      {
+        "label": "Сокет",
+        "value": "LGA1700"
+      },
+      {
+        "label": "Ядра / потоки",
+        "value": "24 (8P + 16E) / 32"
+      },
+      {
+        "label": "Базовая частота",
+        "value": "3.2 ГГц"
+      },
+      {
+        "label": "Макс. частота",
+        "value": "6.0 ГГц"
+      },
+      {
+        "label": "Кэш L3",
+        "value": "36 МБ"
+      },
+      {
+        "label": "TDP",
+        "value": "125 Вт"
+      },
+      {
+        "label": "Тип памяти",
+        "value": "DDR4 / DDR5"
+      },
+      {
+        "label": "Техпроцесс",
+        "value": "Intel 7"
+      }
+    ]
+  },
+  {
+    "id": "gpu-rtx-4090",
+    "name": "GeForce RTX 4090",
+    "brand": "NVIDIA",
+    "category": "gpu",
+    "price": 1599,
+    "year": 2022,
+    "model": "assets/models/gpu-rtx-4090.glb",
+    "description": "Флагманская видеокарта на архитектуре Ada Lovelace: 24 ГБ памяти GDDR6X, трассировка лучей и DLSS 3 для игр в 4K и задач ИИ.",
+    "specs": [
+      {
+        "label": "Видеопамять",
+        "value": "24 ГБ GDDR6X"
+      },
+      {
+        "label": "Шина памяти",
+        "value": "384 бит"
+      },
+      {
+        "label": "Вычислительные блоки",
+        "value": "16384 CUDA"
+      },
+      {
+        "label": "Boost-частота",
+        "value": "2520 МГц"
+      },
+      {
+        "label": "Энергопотребление",
+        "value": "450 Вт"
+      },
+      {
+        "label": "Интерфейс",
+        "value": "PCIe 4.0 x16"
+      }
+    ]
+  },
+  {
+    "id": "ssd-samsung-870-evo",
+    "name": "870 EVO 1 ТБ",
+    "brand": "Samsung",
+    "category": "storage",
+    "price": 140,
+    "year": 2021,
+    "model": "assets/models/ssd-samsung-870-evo.glb",
+    "description": "Надёжный SATA-накопитель формата 2.5\" — простой способ ускорить старый ПК или ноутбук.",
+    "specs": [
+      {
+        "label": "Объём",
+        "value": "1 ТБ"
+      },
+      {
+        "label": "Интерфейс",
+        "value": "SATA III"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "2.5\""
+      },
+      {
+        "label": "Скорость чтения",
+        "value": "560 МБ/с"
+      },
+      {
+        "label": "Скорость записи",
+        "value": "530 МБ/с"
+      },
+      {
+        "label": "Ресурс (TBW)",
+        "value": "600 ТБ"
+      }
+    ]
+  },
+  {
+    "id": "hdd-seagate-barracuda-2tb",
+    "name": "BarraCuda 2 ТБ",
+    "brand": "Seagate",
+    "category": "storage",
+    "price": 65,
+    "year": 2018,
+    "model": "assets/models/hdd-seagate-barracuda-2tb.glb",
+    "description": "Жёсткий диск 3.5\" для хранения больших объёмов данных: фото, видео, архивов. Медленнее SSD, но дешевле за гигабайт.",
+    "specs": [
+      {
+        "label": "Объём",
+        "value": "2 ТБ"
+      },
+      {
+        "label": "Интерфейс",
+        "value": "SATA III"
+      },
+      {
+        "label": "Форм-фактор",
+        "value": "3.5\""
+      },
+      {
+        "label": "Скорость вращения",
+        "value": "7200 об/мин"
+      },
+      {
+        "label": "Скорость чтения",
+        "value": "220 МБ/с"
+      },
+      {
+        "label": "Кэш",
+        "value": "256 МБ"
+      }
+    ]
+  },
+  {
+    "id": "cool-arctic-liquid-freezer-iii-360",
+    "name": "Liquid Freezer III 360",
+    "brand": "ARCTIC",
+    "category": "cooling",
+    "price": 110,
+    "year": 2024,
+    "model": "assets/models/cool-arctic-liquid-freezer-iii-360.glb",
+    "description": "Система жидкостного охлаждения с радиатором 360 мм и тремя вентиляторами 120 мм; на помпе — отдельный вентилятор для обдува VRM.",
+    "specs": [
+      {
+        "label": "Тип",
+        "value": "Жидкостное (СЖО)"
+      },
+      {
+        "label": "Радиатор",
+        "value": "360 мм"
+      },
+      {
+        "label": "Вентиляторы",
+        "value": "3 × 120 мм"
+      },
+      {
+        "label": "Высота",
+        "value": "38 мм (радиатор)"
+      },
+      {
+        "label": "Сокеты",
+        "value": "AM4, AM5, LGA1700, LGA1851"
+      }
+    ]
+  },
+  {
+    "id": "case-nzxt-h5-flow",
+    "name": "H5 Flow",
+    "brand": "NZXT",
+    "category": "case",
+    "price": 95,
+    "year": 2022,
+    "model": "assets/models/case-nzxt-h5-flow.glb",
+    "description": "Компактный корпус Mid-Tower с сетчатой передней панелью для хорошего притока воздуха и боковой стенкой из закалённого стекла.",
+    "specs": [
+      {
+        "label": "Типоразмер",
+        "value": "Mid-Tower"
+      },
+      {
+        "label": "Форм-факторы плат",
+        "value": "ATX, mATX, Mini-ITX"
+      },
+      {
+        "label": "Макс. длина видеокарты",
+        "value": "365 мм"
+      },
+      {
+        "label": "Макс. высота кулера",
+        "value": "165 мм"
+      },
+      {
+        "label": "Вентиляторы в комплекте",
+        "value": "2 × 120 мм"
+      },
+      {
+        "label": "Размеры",
+        "value": "446 × 227 × 464 мм"
+      }
+    ]
+  },
+  {
+    "id": "case-lian-li-o11-dynamic-evo",
+    "name": "O11 Dynamic EVO",
+    "brand": "Lian Li",
+    "category": "case",
+    "price": 160,
+    "year": 2021,
+    "model": "assets/models/case-lian-li-o11-dynamic-evo.glb",
+    "description": "Двухкамерный корпус с панорамным стеклом без стойки: блок питания и кабели спрятаны за поддоном, внутри — до 10 вентиляторов и три радиатора 360 мм.",
+    "specs": [
+      {
+        "label": "Типоразмер",
+        "value": "Mid-Tower, двухкамерный"
+      },
+      {
+        "label": "Форм-факторы плат",
+        "value": "E-ATX, ATX, mATX, Mini-ITX"
+      },
+      {
+        "label": "Макс. длина видеокарты",
+        "value": "422 мм"
+      },
+      {
+        "label": "Макс. высота кулера",
+        "value": "167 мм"
+      },
+      {
+        "label": "Вентиляторы в комплекте",
+        "value": "нет"
+      },
+      {
+        "label": "Размеры",
+        "value": "465 × 285 × 459 мм"
+      }
     ]
   }
 ]

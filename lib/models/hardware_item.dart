@@ -2,21 +2,25 @@ import 'package:flutter/material.dart';
 
 /// Категория комплектующего ПК.
 enum HardwareCategory {
-  cpu('Процессоры', Icons.memory),
-  gpu('Видеокарты', Icons.videogame_asset),
-  ram('Оперативная память', Icons.view_week),
-  storage('Накопители', Icons.storage),
-  motherboard('Материнские платы', Icons.developer_board),
-  psu('Блоки питания', Icons.power),
-  cooling('Охлаждение', Icons.ac_unit);
+  cpu('cpu', 'Процессоры', Icons.memory),
+  gpu('gpu', 'Видеокарты', Icons.videogame_asset),
+  ram('ram', 'Оперативная память', Icons.view_week),
+  storage('storage', 'Накопители', Icons.storage),
+  motherboard('motherboard', 'Материнские платы', Icons.developer_board),
+  psu('psu', 'Блоки питания', Icons.power),
+  cooling('cooling', 'Охлаждение', Icons.ac_unit),
+  pcCase('case', 'Корпуса', Icons.computer);
 
-  const HardwareCategory(this.title, this.icon);
+  const HardwareCategory(this.id, this.title, this.icon);
 
+  /// Идентификатор в данных (JSON, Firestore). `case` — ключевое слово Dart,
+  /// поэтому имя значения перечисления и id могут отличаться.
+  final String id;
   final String title;
   final IconData icon;
 
   static HardwareCategory fromId(String id) =>
-      HardwareCategory.values.firstWhere((c) => c.name == id,
+      HardwareCategory.values.firstWhere((c) => c.id == id,
           orElse: () => throw FormatException('Неизвестная категория: $id'));
 }
 
@@ -67,6 +71,20 @@ class HardwareItem {
 
   String get fullName => '$brand $name';
 
+  /// Копия с другим путём к 3D-модели.
+  HardwareItem withModel(String model) => HardwareItem(
+        id: id,
+        name: name,
+        brand: brand,
+        category: category,
+        price: price,
+        year: year,
+        model: model,
+        iosModel: iosModel,
+        description: description,
+        specs: specs,
+      );
+
   String? spec(String label) {
     for (final s in specs) {
       if (s.label == label) return s.value;
@@ -94,7 +112,7 @@ class HardwareItem {
         'id': id,
         'name': name,
         'brand': brand,
-        'category': category.name,
+        'category': category.id,
         'price': price,
         'year': year,
         'model': model,

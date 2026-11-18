@@ -69,6 +69,10 @@ describe('Каталог (components)', () => {
     await assertSucceeds(deleteDoc(doc(admin(), 'components/cpu-1')));
   });
 
+  it('администратор может добавить корпус (категория case)', async () => {
+    await assertSucceeds(setDoc(doc(admin(), 'components/case-x'), { ...component, category: 'case' }));
+  });
+
   it('администратор не может записать некорректные данные', async () => {
     await assertFails(setDoc(doc(admin(), 'components/x'), { ...component, price: -5 }));
     await assertFails(setDoc(doc(admin(), 'components/x'), { ...component, category: 'toaster' }));
