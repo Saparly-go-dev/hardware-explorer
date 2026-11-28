@@ -29,6 +29,9 @@ void main() {
     test('идентификаторы уникальны, 3D-модели существуют', () {
       expect(catalog.map((i) => i.id).toSet().length, catalog.length);
       for (final item in catalog) {
+        expect(item.price.isFinite && item.price >= 0, isTrue);
+        expect(item.year, greaterThanOrEqualTo(1970));
+        expect(item.specs.map((s) => s.key).toSet().length, item.specs.length);
         expect(File(item.model).existsSync(), isTrue, reason: item.model);
       }
     });
@@ -70,17 +73,52 @@ void main() {
       expect(merged.length, catalog.length); // новые позиции добавлены
     });
 
+    test('архивная встроенная позиция скрыта при объединении', () {
+      final item = catalog.first;
+      final hidden = HardwareItem.fromJson({...item.toJson(), 'archived': true});
+      final merged = FirestoreHardwareRepository.merge(cloud: [hidden], bundled: catalog);
+      expect(merged.any((i) => i.id == item.id), isFalse);
+    });
+
     test('внешняя ссылка на модель из облака сохраняется', () {
       final cpu = byId('cpu-ryzen7-7800x3d');
       const url = 'https://example.com/cpu.glb';
       final merged = FirestoreHardwareRepository.merge(
           cloud: [HardwareItem.fromJson({...cpu.toJson(), 'model': url})],
           bundled: catalog);
-      expect(merged.firstWhere((i) => i.id == cpu.id).model, url);
+      final item = merged.firstWhere((i) => i.id == cpu.id);
+      expect(item.model, url);
+      expect(item.bundledModel, cpu.model);
+      expect(item.toJson(), {...cpu.toJson(), 'model': url});
     });
   });
 
   group('Совместимость', () {
+    test('сокет: несовпадение и отсутствие данных различаются в обоих направлениях', () {
+      final cpu = byId('cpu-ryzen7-7800x3d');
+      final intelBoard = byId('mb-msi-mag-z790-tomahawk');
+      final result = checkInterface(cpu, intelBoard);
+      expect(result?.fits, isFalse);
+      expect(result?.reason, contains('AM5'));
+      expect(result, checkInterface(intelBoard, cpu));
+      final legacy = HardwareItem.fromJson({...intelBoard.toJson(), 'specs': []});
+      expect(checkInterface(cpu, legacy)?.reason, contains('Недостаточно данных'));
+    });
+    test('точный предел, превышение и неизвестная длина симметричны', () {
+      final original = byId('gpu-rtx-4090');
+      HardwareItem withSpecs(HardwareItem item, List<Spec> specs) =>
+        HardwareItem.fromJson({...item.toJson(), 'specs': specs.map((s) => s.toJson()).toList()});
+      final enclosure = withSpecs(byId('case-nzxt-h5-flow'), [const Spec('Макс. длина видеокарты', '33 см')]);
+      for (final (length, expected) in [('330 мм', true), ('331 мм', false), ('—', null)]) {
+        final gpu = withSpecs(original, [Spec('Длина видеокарты', length)]);
+        expect(checkClearance(gpu, enclosure)?.fits, expected);
+        expect(checkClearance(enclosure, gpu), checkClearance(gpu, enclosure));
+      }
+      expect(checkClearance(enclosure, byId('cool-arctic-liquid-freezer-iii-360')), isNull);
+      expect(checkClearance(enclosure, byId('cool-noctua-nh-d15'))?.fits, isNull);
+      expect(const Spec('Длина видеокарты', '33 см').displayValue, '330 мм');
+    });
+
     test('корпус ↔ материнская плата по форм-фактору', () {
       final board = byId('mb-asus-rog-strix-b650-a');
       final pcCase = byId('case-nzxt-h5-flow');

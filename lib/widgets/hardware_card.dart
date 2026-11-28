@@ -15,14 +15,20 @@ class HardwareCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final isFav = context.select<FavoritesState, bool>((f) => f.contains(item.id));
+    final isFav = context.select<FavoritesState, bool>(
+      (f) => f.contains(item.id),
+    );
+    final compared = context.select<CompareState, bool>(
+      (c) => c.contains(item),
+    );
     final keySpecs = item.specs.take(2).map((s) => s.value).join(' · ');
 
     return Card(
       color: scheme.surfaceContainerLow,
       child: InkWell(
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => DetailScreen(itemId: item.id))),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => DetailScreen(itemId: item.id)),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
@@ -36,8 +42,11 @@ class HardwareCard extends StatelessWidget {
                     color: scheme.primaryContainer,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: Icon(item.category.icon,
-                      size: 32, color: scheme.onPrimaryContainer),
+                  child: Icon(
+                    item.category.icon,
+                    size: 32,
+                    color: scheme.onPrimaryContainer,
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -45,36 +54,50 @@ class HardwareCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(item.brand,
-                        style: theme.textTheme.labelMedium
-                            ?.copyWith(color: scheme.primary)),
-                    Text(item.name,
-                        style: theme.textTheme.titleMedium,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis),
+                    Text(
+                      item.brand,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: scheme.primary,
+                      ),
+                    ),
+                    Text(
+                      item.name,
+                      style: theme.textTheme.titleMedium,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (compared)
+                      Text(
+                        'В сравнении',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: scheme.primary,
+                        ),
+                      ),
                     const SizedBox(height: 2),
-                    Text(keySpecs,
-                        style: theme.textTheme.bodySmall
-                            ?.copyWith(color: scheme.onSurfaceVariant),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis),
+                    Text(
+                      keySpecs,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      'MSRP · ${item.price} USD',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ],
                 ),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  IconButton(
-                    tooltip: isFav ? 'Убрать из избранного' : 'В избранное',
-                    icon: Icon(isFav ? Icons.favorite : Icons.favorite_border,
-                        color: isFav ? scheme.error : null),
-                    onPressed: () =>
-                        context.read<FavoritesState>().toggle(item.id),
-                  ),
-                  Text('\$${item.price}',
-                      style: theme.textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.bold)),
-                ],
+              IconButton(
+                tooltip: isFav ? 'Убрать из избранного' : 'В избранное',
+                icon: Icon(
+                  isFav ? Icons.favorite : Icons.favorite_border,
+                  color: isFav ? scheme.error : null,
+                ),
+                onPressed: () => context.read<FavoritesState>().toggle(item.id),
               ),
             ],
           ),

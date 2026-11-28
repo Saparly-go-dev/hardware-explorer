@@ -120,6 +120,20 @@
       {
         "label": "Интерфейс",
         "value": "PCIe 4.0 x16"
+      },
+      {
+        "label": "Исполнение",
+        "value": "Founders Edition"
+      },
+      {
+        "label": "Длина видеокарты",
+        "value": "244 мм",
+        "key": "gpuLength",
+        "mm": 244
+      },
+      {
+        "label": "Источник размеров",
+        "value": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"
       }
     ]
   },
@@ -156,6 +170,20 @@
       {
         "label": "Интерфейс",
         "value": "PCIe 4.0 x16"
+      },
+      {
+        "label": "Исполнение",
+        "value": "Эталонная плата AMD"
+      },
+      {
+        "label": "Длина видеокарты",
+        "value": "267 мм",
+        "key": "gpuLength",
+        "mm": 267
+      },
+      {
+        "label": "Источник размеров",
+        "value": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html"
       }
     ]
   },
@@ -479,7 +507,9 @@
       },
       {
         "label": "Высота",
-        "value": "165 мм"
+        "value": "165 мм",
+        "key": "coolerHeight",
+        "mm": 165
       },
       {
         "label": "Сокеты",
@@ -511,7 +541,9 @@
       },
       {
         "label": "Высота",
-        "value": "160 мм"
+        "value": "160 мм",
+        "key": "coolerHeight",
+        "mm": 160
       },
       {
         "label": "Сокеты",
@@ -640,6 +672,20 @@
       {
         "label": "Интерфейс",
         "value": "PCIe 4.0 x16"
+      },
+      {
+        "label": "Исполнение",
+        "value": "Founders Edition"
+      },
+      {
+        "label": "Длина видеокарты",
+        "value": "304 мм",
+        "key": "gpuLength",
+        "mm": 304
+      },
+      {
+        "label": "Источник размеров",
+        "value": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/"
       }
     ]
   },
@@ -767,11 +813,15 @@
       },
       {
         "label": "Макс. длина видеокарты",
-        "value": "365 мм"
+        "value": "365 мм",
+        "key": "maxGpuLength",
+        "mm": 365
       },
       {
         "label": "Макс. высота кулера",
-        "value": "165 мм"
+        "value": "165 мм",
+        "key": "maxCoolerHeight",
+        "mm": 165
       },
       {
         "label": "Вентиляторы в комплекте",
@@ -803,11 +853,15 @@
       },
       {
         "label": "Макс. длина видеокарты",
-        "value": "422 мм"
+        "value": "422 мм",
+        "key": "maxGpuLength",
+        "mm": 422
       },
       {
         "label": "Макс. высота кулера",
-        "value": "167 мм"
+        "value": "167 мм",
+        "key": "maxCoolerHeight",
+        "mm": 167
       },
       {
         "label": "Вентиляторы в комплекте",
