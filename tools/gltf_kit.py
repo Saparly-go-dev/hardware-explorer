@@ -686,7 +686,20 @@ class Model:
             pos, nor, uv, idx = self.geo[mat]
             if not idx:
                 continue
-            pos = [vmul(p, scale) for p in pos]
+            # Share identical vertex attributes within each material. Keep UV and
+            # normal seams intact, and preserve triangle order and dimensions.
+            lookup, keep, remap = {}, [], []
+            for vertex, point in enumerate(pos):
+                key = (tuple(point), tuple(nor[vertex]), tuple(uv[vertex]) if mat.tex else ())
+                if key not in lookup:
+                    lookup[key] = len(keep)
+                    keep.append(vertex)
+                remap.append(lookup[key])
+            pos = [vmul(pos[i], scale) for i in keep]
+            nor = [nor[i] for i in keep]
+            if mat.tex:
+                uv = [uv[i] for i in keep]
+            idx = [remap[i] for i in idx]
             attrs = {}
             p_bytes = struct.pack(f"<{len(pos) * 3}f", *[c for p in pos for c in p])
             accessors.append({"bufferView": add_view(p_bytes, 34962), "componentType": 5126,
