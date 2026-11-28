@@ -11,27 +11,40 @@ abstract class FavoritesStore {
 /// У каждого пользователя свой ключ, чтобы на общем устройстве
 /// избранное разных аккаунтов не смешивалось.
 class LocalFavoritesStore implements FavoritesStore {
-  LocalFavoritesStore([String? uid]) : _key = uid == null ? 'favorites' : 'favorites_$uid';
+  LocalFavoritesStore([String? uid, this.guest = false])
+    : _key = uid == null ? 'favorites' : 'favorites_$uid';
 
   final String _key;
+  final bool guest;
 
   @override
   Future<Set<String>> load() async {
     final prefs = await SharedPreferences.getInstance();
-    return (prefs.getStringList(_key) ?? const []).toSet();
+    final ids = prefs.getStringList(_key) ?? const <String>[];
+    // В прежней версии гостевой кэш мог существовать до появления метки переноса.
+    if (guest &&
+        ids.isNotEmpty &&
+        !prefs.containsKey('${_key}_guest_transfer')) {
+      await prefs.setStringList('${_key}_guest_transfer', ids);
+    }
+    return ids.toSet();
   }
 
   @override
   Future<void> save(Set<String> ids) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_key, ids.toList());
+    if (guest) {
+      await prefs.setStringList('${_key}_guest_transfer', ids.toList());
+    }
   }
 }
 
 /// Избранное в Firestore: документ `users/{uid}` с полем `favorites`.
 /// Локальная копия сохраняется всегда — приложение работает и офлайн.
 class FirestoreFavoritesStore implements FavoritesStore {
-  FirestoreFavoritesStore(this._db, this._uid) : _local = LocalFavoritesStore(_uid);
+  FirestoreFavoritesStore(this._db, this._uid)
+    : _local = LocalFavoritesStore(_uid);
 
   final FirebaseFirestore _db;
   final String _uid;
@@ -44,13 +57,26 @@ class FirestoreFavoritesStore implements FavoritesStore {
   Future<Set<String>> load() async {
     final local = await _local.load();
     try {
+      final prefs = await SharedPreferences.getInstance();
+      final transferKey = 'favorites_${_uid}_guest_transfer';
+      final transfer = prefs.getStringList(transferKey);
+      if (transfer != null) {
+        if (transfer.isNotEmpty) {
+          await _doc
+              .set({
+                'favorites': FieldValue.arrayUnion(transfer),
+                'updatedAt': FieldValue.serverTimestamp(),
+              }, SetOptions(merge: true))
+              .timeout(const Duration(seconds: 8));
+        }
+        await prefs.remove(transferKey);
+      }
       final snap = await _doc.get();
       final remote = ((snap.data()?['favorites'] as List?) ?? const [])
           .cast<String>()
           .toSet();
-      final merged = {...local, ...remote};
-      await _local.save(merged);
-      return merged;
+      await _local.save(remote);
+      return remote;
     } catch (_) {
       return local;
     }

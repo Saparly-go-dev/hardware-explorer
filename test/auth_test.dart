@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hardware_explorer/data/favorites_store.dart';
 import 'package:hardware_explorer/auth/auth_errors.dart';
 import 'package:hardware_explorer/auth/auth_state.dart';
 import 'package:hardware_explorer/auth/validators.dart';
@@ -74,19 +75,27 @@ void main() {
   group('Избранное разных пользователей', () {
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
+    test('избранное гостя старой версии готово к переносу без повторного выбора', () async {
+      SharedPreferences.setMockInitialValues({'favorites_guest1': ['cpu-1']});
+      expect(await LocalFavoritesStore('guest1', true).load(), {'cpu-1'});
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getStringList('favorites_guest1_guest_transfer'), ['cpu-1']);
+      expect(prefs.containsKey('favorites_guest2_guest_transfer'), isFalse);
+    });
+
     test('не смешивается при смене аккаунта', () async {
       final fav = FavoritesState(null);
 
-      fav.bindUser('alice');
+      fav.bindUser('alice', sync: false);
       await fav.load();
       await fav.toggle('cpu-1');
       expect(fav.ids, {'cpu-1'});
 
-      fav.bindUser('bob');
+      fav.bindUser('bob', sync: false);
       await fav.load();
       expect(fav.ids, isEmpty);
 
-      fav.bindUser('alice');
+      fav.bindUser('alice', sync: false);
       await fav.load();
       expect(fav.ids, {'cpu-1'});
     });

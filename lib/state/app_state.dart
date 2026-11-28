@@ -28,7 +28,9 @@ class CatalogState extends ChangeNotifier {
       _items = (await repository.fetchAll())
         ..sort((a, b) {
           final byCategory = a.category.index.compareTo(b.category.index);
-          return byCategory != 0 ? byCategory : a.fullName.compareTo(b.fullName);
+          return byCategory != 0
+              ? byCategory
+              : a.fullName.compareTo(b.fullName);
         });
     } catch (e) {
       _error = 'Не удалось загрузить каталог: $e';
@@ -67,7 +69,9 @@ class FavoritesState extends ChangeNotifier {
   FavoritesStore _store = LocalFavoritesStore();
   String? _boundUid;
   bool _bound = false;
+  bool _sync = false;
   Set<String> _ids = {};
+  Future<void> _initialLoad = Future.value();
 
   /// Увеличивается при каждом изменении: устаревшая загрузка,
   /// завершившаяся позже, не затрёт свежие данные.
@@ -76,17 +80,18 @@ class FavoritesState extends ChangeNotifier {
   Set<String> get ids => _ids;
   bool contains(String id) => _ids.contains(id);
 
-  void bindUser(String? uid) {
-    if (_bound && uid == _boundUid) return;
+  void bindUser(String? uid, {required bool sync}) {
+    if (_bound && uid == _boundUid && sync == _sync) return;
+    _sync = sync;
     _bound = true;
     _boundUid = uid;
-    _store = (uid != null && _db != null)
+    _store = (sync && uid != null && _db != null)
         ? FirestoreFavoritesStore(_db, uid)
-        : LocalFavoritesStore(uid);
+        : LocalFavoritesStore(uid, uid != null && !sync);
     _version++;
     _ids = {};
     notifyListeners();
-    load();
+    _initialLoad = load();
   }
 
   Future<void> load() async {
@@ -100,6 +105,9 @@ class FavoritesState extends ChangeNotifier {
   }
 
   Future<void> toggle(String id) async {
+    final store = _store;
+    await _initialLoad;
+    if (!identical(store, _store)) return;
     _version++;
     _ids = {..._ids};
     if (!_ids.remove(id)) _ids.add(id);
@@ -116,6 +124,22 @@ class CompareState extends ChangeNotifier {
 
   List<HardwareItem> get items => List.unmodifiable(_items);
   bool contains(HardwareItem item) => _items.any((i) => i.id == item.id);
+
+  void refreshFrom(CatalogState catalog) {
+    if (catalog.loading || catalog.error != null || _items.isEmpty) return;
+    final current = _items
+        .map((i) => catalog.byId(i.id))
+        .whereType<HardwareItem>()
+        .toList();
+    final next = current
+        .where((i) => i.category == current.first.category)
+        .toList();
+    if (listEquals(next, _items)) return;
+    _items
+      ..clear()
+      ..addAll(next);
+    notifyListeners();
+  }
 
   /// Возвращает текст ошибки или null, если всё успешно.
   String? toggle(HardwareItem item) {

@@ -39,21 +39,28 @@ class AuthState extends ChangeNotifier {
 
   /// Зарегистрированный пользователь с подтверждённым email
   /// (или вошедший через Google — там email подтверждён всегда).
-  bool get isVerified => _user != null && !_user!.isAnonymous && _user!.emailVerified;
+  bool get isVerified =>
+      _user != null && !_user!.isAnonymous && _user!.emailVerified;
 
   // ── Права (авторизация) ────────────────────────────────────────────
-  bool get canSyncFavorites => !isOffline && _user != null;
+  bool get canSyncFavorites => _user != null && !_user!.isAnonymous;
   bool get canSaveBuilds => !isGuest && !isOffline;
   bool get canManageCatalog => isAdmin;
 
   Future<void> _onUserChanged(User? user) async {
-    final roleChanged = user?.uid != _user?.uid || user?.isAnonymous != _user?.isAnonymous;
-    _user = user;
-    if (user == null) {
-      _role = UserRole.guest;
-    } else if (roleChanged || !_initialized) {
-      _role = await service!.loadRole(user);
+    final roleChanged =
+        user?.uid != _user?.uid || user?.isAnonymous != _user?.isAnonymous;
+    final role = user == null
+        ? UserRole.guest
+        : roleChanged || !_initialized
+        ? await service!.loadRole(user)
+        : _role;
+    if (service?.currentUser?.uid != user?.uid ||
+        service?.currentUser?.isAnonymous != user?.isAnonymous) {
+      return;
     }
+    _user = user;
+    _role = role;
     _initialized = true;
     notifyListeners();
   }

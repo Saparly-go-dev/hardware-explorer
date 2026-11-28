@@ -75,6 +75,9 @@ describe('Каталог (components)', () => {
 
   it('администратор не может записать некорректные данные', async () => {
     await assertFails(setDoc(doc(admin(), 'components/x'), { ...component, price: -5 }));
+    await assertFails(setDoc(doc(admin(), 'components/x'), { ...component, archived: 'yes' }));
+    await assertFails(setDoc(doc(admin(), 'components/x'), { ...component, arModel: 'file:///x' }));
+    await assertSucceeds(updateDoc(doc(admin(), 'components/cpu-1'), { archived: true }));
     await assertFails(setDoc(doc(admin(), 'components/x'), { ...component, category: 'toaster' }));
   });
 
@@ -91,8 +94,8 @@ describe('Данные пользователя (users)', () => {
     await assertSucceeds(setDoc(doc(user('alice'), 'users/alice'), { favorites: ['a'] }));
   });
 
-  it('гость тоже может хранить своё избранное', async () => {
-    await assertSucceeds(setDoc(doc(guest(), 'users/guest1'), { favorites: ['a'] }));
+  it('гость хранит избранное на устройстве', async () => {
+    await assertFails(setDoc(doc(guest(), 'users/guest1'), { favorites: ['a'] }));
   });
 
   it('чужие данные недоступны', async () => {

@@ -48,14 +48,18 @@ service cloud.firestore {
         && c.category in ['cpu', 'gpu', 'ram', 'storage', 'motherboard', 'psu', 'cooling', 'case']
         && c.price is number && c.price >= 0
         && c.year is int && c.year >= 1970
-        && c.model is string
+        && c.description is string
+        && (!('archived' in c) || c.archived is bool)
+        && (!('arModel' in c) || (c.arModel is string && c.arModel.matches('https://.+')))
+        && (!('iosModel' in c) || (c.iosModel is string && c.iosModel.matches('https://.+')))
+        && c.model is string && c.model.matches('(assets/models/[A-Za-z0-9_.-]+[.]glb|https://.+)')
         && c.specs is list;
     }
 
     // ── Данные пользователя (избранное): только владелец ────────────
     match /users/{userId} {
       allow read, delete: if isOwner(userId);
-      allow create, update: if isOwner(userId)
+      allow create, update: if isOwner(userId) && isRegistered()
         && request.resource.data.keys().hasOnly(['favorites', 'updatedAt'])
         && request.resource.data.favorites is list
         && request.resource.data.favorites.size() <= 500;

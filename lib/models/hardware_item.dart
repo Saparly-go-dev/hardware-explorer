@@ -19,9 +19,21 @@ enum HardwareCategory {
   final String title;
   final IconData icon;
 
+  String get filterLabel => switch (this) {
+    cpu || motherboard => 'Сокет',
+    ram => 'Тип памяти',
+    gpu => 'Видеопамять',
+    storage => 'Интерфейс',
+    psu => 'Мощность',
+    cooling => 'Тип',
+    pcCase => 'Типоразмер',
+  };
+
   static HardwareCategory fromId(String id) =>
-      HardwareCategory.values.firstWhere((c) => c.id == id,
-          orElse: () => throw FormatException('Неизвестная категория: $id'));
+      HardwareCategory.values.firstWhere(
+        (c) => c.id == id,
+        orElse: () => throw FormatException('Неизвестная категория: $id'),
+      );
 }
 
 /// Одна характеристика: «Сокет» → «AM5».
@@ -31,10 +43,46 @@ class Spec {
   final String label;
   final String value;
 
-  factory Spec.fromJson(Map<String, dynamic> json) =>
-      Spec(json['label'] as String, json['value'] as String);
+  static const dimensionLabels = {
+    'gpuLength': 'Длина видеокарты',
+    'maxGpuLength': 'Макс. длина видеокарты',
+    'coolerHeight': 'Высота',
+    'maxCoolerHeight': 'Макс. высота кулера',
+  };
 
-  Map<String, dynamic> toJson() => {'label': label, 'value': value};
+  String get key =>
+      dimensionLabels.entries.where((e) => e.value == label).firstOrNull?.key ??
+      label;
+
+  num? get millimeters {
+    final match = RegExp(r'^(\d+(?:[.,]\d+)?)\s*(мм|см)$')
+        .firstMatch(value.trim());
+    if (match == null) return null;
+    return num.parse(match[1]!.replaceAll(',', '.')) *
+        (match[2] == 'см' ? 10 : 1);
+  }
+
+  String get displayValue {
+    final mm = dimensionLabels.containsKey(key) ? millimeters : null;
+    if (mm == null) return value;
+    return '${mm % 1 == 0 ? mm.toInt() : mm} мм';
+  }
+
+  factory Spec.fromJson(Map<String, dynamic> json) => Spec(
+    dimensionLabels[json['key']] ?? json['label'] as String,
+    dimensionLabels.containsKey(json['key']) && json['mm'] is num
+        ? '${json['mm']} мм'
+        : json['value'] as String,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'label': label,
+    'value': value,
+    if (dimensionLabels.containsKey(key) && millimeters != null) ...{
+      'key': key,
+      'mm': millimeters,
+    },
+  };
 }
 
 /// Комплектующее ПК с 3D-моделью и характеристиками.
@@ -50,6 +98,9 @@ class HardwareItem {
     required this.description,
     required this.specs,
     this.iosModel,
+    this.archived = false,
+    this.arModel,
+    this.bundledModel,
   });
 
   final String id;
@@ -66,24 +117,32 @@ class HardwareItem {
 
   /// Необязательная .usdz-модель для AR Quick Look на iOS.
   final String? iosModel;
+  final String? arModel;
+  /// Локальная модель этой позиции, найденная при объединении каталогов.
+  /// В Firestore не записывается.
+  final String? bundledModel;
+  final bool archived;
   final String description;
   final List<Spec> specs;
 
   String get fullName => '$brand $name';
 
   /// Копия с другим путём к 3D-модели.
-  HardwareItem withModel(String model) => HardwareItem(
-        id: id,
-        name: name,
-        brand: brand,
-        category: category,
-        price: price,
-        year: year,
-        model: model,
-        iosModel: iosModel,
-        description: description,
-        specs: specs,
-      );
+  HardwareItem withModel(String model, {String? bundledModel}) => HardwareItem(
+    id: id,
+    name: name,
+    brand: brand,
+    category: category,
+    price: price,
+    year: year,
+    model: model,
+    bundledModel: bundledModel ?? this.bundledModel,
+    archived: archived,
+    arModel: arModel,
+    iosModel: iosModel,
+    description: description,
+    specs: specs,
+  );
 
   String? spec(String label) {
     for (final s in specs) {
@@ -101,6 +160,8 @@ class HardwareItem {
         price: json['price'] as num,
         year: (json['year'] as num).toInt(),
         model: json['model'] as String,
+        archived: json['archived'] as bool? ?? false,
+        arModel: json['arModel'] as String?,
         iosModel: json['iosModel'] as String?,
         description: json['description'] as String,
         specs: (json['specs'] as List)
@@ -109,15 +170,17 @@ class HardwareItem {
       );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'brand': brand,
-        'category': category.id,
-        'price': price,
-        'year': year,
-        'model': model,
-        if (iosModel != null) 'iosModel': iosModel,
-        'description': description,
-        'specs': specs.map((s) => s.toJson()).toList(),
-      };
+    'id': id,
+    'name': name,
+    'brand': brand,
+    'category': category.id,
+    'price': price,
+    'year': year,
+    'model': model,
+    if (archived) 'archived': true,
+    if (arModel != null) 'arModel': arModel,
+    if (iosModel != null) 'iosModel': iosModel,
+    'description': description,
+    'specs': specs.map((s) => s.toJson()).toList(),
+  };
 }

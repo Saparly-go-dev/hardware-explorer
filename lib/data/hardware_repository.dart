@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -40,9 +41,12 @@ class LocalHardwareRepository implements HardwareRepository {
 ///  • путь к встроенной модели (`assets/...`) берётся из текущей версии приложения;
 ///  • позиции, которых ещё нет в облаке, добавляются из встроенного каталога —
 ///    администратор выгружает их кнопкой «Обновить каталог в облаке».
-/// Если коллекция пуста, при первом запуске она заполняется встроенными данными.
+/// Опустевшая коллекция читается как встроенный каталог.
 class FirestoreHardwareRepository implements HardwareRepository {
-  FirestoreHardwareRepository(this._db, {this.fallback = const LocalHardwareRepository()});
+  FirestoreHardwareRepository(
+    this._db, {
+    this.fallback = const LocalHardwareRepository(),
+  });
 
   final FirebaseFirestore _db;
   final LocalHardwareRepository fallback;
@@ -57,20 +61,15 @@ class FirestoreHardwareRepository implements HardwareRepository {
   Future<List<HardwareItem>> fetchAll() async {
     final bundled = await fallback.fetchAll();
     try {
-      var snapshot = await _components.get();
-      if (snapshot.docs.isEmpty) {
-        await _write(bundled);
-        snapshot = await _components.get();
-      }
+      final snapshot = await _components.get();
       return merge(
-        cloud: [
-          for (final d in snapshot.docs) _parse(d.id, d.data()),
-        ].whereType<HardwareItem>().toList(),
+        cloud: [for (final d in snapshot.docs) _parse(d.id, d.data())]
+            .whereType<HardwareItem>()
+            .toList(),
         bundled: bundled,
       );
     } on FirebaseException catch (e) {
-      // Нет прав на запись (пользователь не вошёл) или нет сети без кэша —
-      // показываем локальный каталог, чтобы приложение оставалось рабочим.
+      // При ошибке чтения по-прежнему доступен встроенный каталог.
       debugPrint('Firestore: ${e.code}, используется локальный каталог');
       return bundled;
     }
@@ -86,27 +85,54 @@ class FirestoreHardwareRepository implements HardwareRepository {
     final result = <HardwareItem>[];
     for (final item in cloud) {
       final own = local.remove(item.id);
-      result.add(own != null && item.model.startsWith('assets/')
-          ? item.withModel(own.model)
-          : item);
+      if (item.archived) continue;
+      if (own == null) {
+        result.add(item);
+      } else {
+        final obsoleteAsset = item.model.startsWith('assets/') &&
+            item.model != own.model && !bundled.any((b) => b.model == item.model);
+        result.add(item.withModel(obsoleteAsset ? own.model : item.model,
+            bundledModel: own.model));
+      }
     }
     return result..addAll(local.values);
   }
 
-  /// Выгружает встроенный каталог в Firestore (только для администратора —
-  /// проверяется правилами безопасности). Возвращает число записей.
-  Future<int> uploadBundledCatalog() async {
-    final items = await fallback.fetchAll();
-    await _write(items);
-    return items.length;
+  Future<Map<String, Map<String, dynamic>>> adminSnapshot() async {
+    final snapshot = await _components.get(
+      const GetOptions(source: Source.server),
+    );
+    return {for (final d in snapshot.docs) d.id: d.data()};
   }
 
-  Future<void> _write(List<HardwareItem> items) async {
-    final batch = _db.batch();
-    for (final item in items) {
-      batch.set(_components.doc(item.id), item.toJson());
-    }
-    await batch.commit();
+  /// Сравниваем снимок формы с актуальными документами до первой записи.
+  /// Это защищает и от правок, сделанных напрямую в консоли.
+  Future<void> publish(
+    Map<String, HardwareItem> changes,
+    Map<String, Map<String, dynamic>> originals,
+  ) async {
+    if (changes.isEmpty) return;
+    await _db.runTransaction((tx) async {
+      for (final id in changes.keys) {
+        final current = await tx.get(_components.doc(id));
+        if (!const DeepCollectionEquality().equals(
+          current.data(),
+          originals[id],
+        )) {
+          throw StateError(
+            'Запись $id изменилась. Обновите список и повторите.',
+          );
+        }
+      }
+      for (final item in changes.values) {
+        tx.set(_components.doc(item.id), {
+          ...item.toJson(),
+          'archived': item.archived,
+          if (item.arModel == null) 'arModel': FieldValue.delete(),
+          if (item.iosModel == null) 'iosModel': FieldValue.delete(),
+        }, SetOptions(merge: true));
+      }
+    });
   }
 
   /// Документ с неизвестной категорией (например, добавленный более новой

@@ -22,6 +22,7 @@ Future<void> main() async {
 /// приложение работает офлайн на локальном каталоге.
 class Backend {
   const Backend._({this.db, this.auth});
+  const Backend.offline() : this._();
 
   final FirebaseFirestore? db;
   final FirebaseAuth? auth;
@@ -43,7 +44,7 @@ class Backend {
           db: FirebaseFirestore.instance, auth: FirebaseAuth.instance);
     } catch (e) {
       debugPrint('Firebase недоступен, офлайн-режим: $e');
-      return const Backend._();
+      return const Backend.offline();
     }
   }
 }
@@ -65,9 +66,12 @@ class HardwareExplorerApp extends StatelessWidget {
         ChangeNotifierProxyProvider<AuthState, FavoritesState>(
           create: (_) => FavoritesState(backend.db),
           update: (_, auth, favorites) =>
-              favorites!..bindUser(auth.hasSession ? auth.uid : null),
+              favorites!..bindUser(auth.uid, sync: auth.canSyncFavorites),
         ),
-        ChangeNotifierProvider(create: (_) => CompareState()),
+        ChangeNotifierProxyProvider<CatalogState, CompareState>(
+          create: (_) => CompareState(),
+          update: (_, catalog, compare) => compare!..refreshFrom(catalog),
+        ),
       ],
       child: MaterialApp(
         title: '3D Hardware Explorer',

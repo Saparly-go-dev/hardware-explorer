@@ -6,8 +6,8 @@ import '../auth/auth_state.dart';
 import '../auth/validators.dart';
 import '../data/hardware_repository.dart';
 import '../main.dart';
-import '../state/app_state.dart';
 import '../widgets/auth_widgets.dart';
+import 'admin_catalog_screen.dart';
 import 'auth/sign_in_screen.dart';
 import 'auth/sign_up_screen.dart';
 
@@ -271,48 +271,21 @@ class _AccountCardState extends State<_AccountCard> {
 
 /// Действия администратора (доступны только роли «Администратор»;
 /// запись дополнительно проверяется правилами Firestore).
-class _AdminCard extends StatefulWidget {
+class _AdminCard extends StatelessWidget {
   const _AdminCard();
 
   @override
-  State<_AdminCard> createState() => _AdminCardState();
-}
-
-class _AdminCardState extends State<_AdminCard> {
-  bool _busy = false;
-
-  Future<void> _upload() async {
-    final repo = context.read<Backend>().repository;
-    final catalog = context.read<CatalogState>();
-    final messenger = ScaffoldMessenger.of(context);
-    if (repo is! FirestoreHardwareRepository) return;
-    setState(() => _busy = true);
-    try {
-      final count = await repo.uploadBundledCatalog();
-      await catalog.load();
-      messenger.showSnackBar(
-          SnackBar(content: Text('Каталог обновлён в облаке: $count позиций')));
-    } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Не удалось обновить каталог: $e')));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Card(
-        child: ListTile(
-          leading: _busy
-              ? const SizedBox.square(
-                  dimension: 24, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Icon(Icons.cloud_upload_outlined),
-          title: const Text('Обновить каталог в облаке'),
-          subtitle: const Text('Выгрузить в Firestore все позиции и 3D-модели '
-              'из текущей версии приложения'),
-          enabled: !_busy,
-          onTap: _upload,
-        ),
-      );
+  Widget build(BuildContext context) => Card(child: ListTile(
+    leading: const Icon(Icons.inventory_2_outlined),
+    title: const Text('Управление каталогом'),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: () {
+      final repo = context.read<Backend>().repository;
+      if (repo is FirestoreHardwareRepository) {
+        Navigator.push(context, MaterialPageRoute(builder: (_) => AdminCatalogScreen(repo: repo)));
+      }
+    },
+  ));
 }
 
 /// Наглядно показывает, что разрешено текущей роли (авторизация).
